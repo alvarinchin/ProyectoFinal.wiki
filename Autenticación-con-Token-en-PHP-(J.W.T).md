@@ -86,8 +86,11 @@ En el proyecto hemos implementado la seguridad por `tokens`, usando como base la
 `jwtAuth`:
 
 * _Descripción breve_: Es la clase principal utilizada para codificar o decodificar un `token`.
+
 * _Autor_: José Manuel Samper.
+
 * _Version_: 1.0.
+
 * _Atributos_: `$key` (private)
 
 Esta clase se ha creado con el objetivo de que funcionase a modo de librería para poder ser accedida desde cualquier otra clase que requiriera la codificación o decodificación de datos en un `token` Jwt. La clase contará con un atributo privado (`$key`), que será la clave necesaria para decodificar el `token`, y que podremos cambiar desde aquí. Básicamente cuenta con tres métodos:
@@ -111,7 +114,9 @@ Esta clase se ha creado con el objetivo de que funcionase a modo de librería pa
 
       * Descripción breve: Permite codificar un `token` atendiendo a los campos del usuario introducido como 
       parámetro.
+
       * Params: `$usuario` (`Bean` Usuario).
+
       * Return: `$jwt` (Datos de usuario encapsulados en `token` `Jwt`).
 
       Este método permite codificar los datos encapsulados en un objeto del `bean` Usuario, tras haber consultado los 
@@ -147,7 +152,9 @@ Esta clase se ha creado con el objetivo de que funcionase a modo de librería pa
    3. **DecodificarToken**:
 
       * Descripción breve: Permite decodificar un `token`, introducido como parámetro.
+
       * Params: `$jwt` (Cadena de caracteres con formato `token` `Jwt`).
+
       * Return: (Un `token` `Jwt` con forma de objeto de `PHP`) o `null`
 
       Este método permite decodificar la cadena de caracteres propia de un `token` `Jwt`, introducida como parámetro. 
@@ -169,9 +176,12 @@ Esta clase se ha creado con el objetivo de que funcionase a modo de librería pa
 `jwtController`:
 
 * _Descripción breve_: Es la clase controller utilizada para realizar la redirección, en caso de existir el `token`.
+
 * _Autor_: José Manuel Samper.
+
 * _Version_: 1.0.
-* _Atributos_: `$cookie` (private); `$datos`(private), `$rol`(private), `$zona` (private), `$raiz` (private), `$granted` (private)
+
+* _Atributos_: `$cookie` (private); `$datos`(private), `$rol`(private), `$zona` (private), `$raiz` (private), `$granted` (private).
 
 Esta clase se ha creado con el objetivo de extender la clase `CI_Controller`, propia del "framework" `Code Igniter`, añadiéndole la funcionalidad de evaluar los datos y comprobar la existencia de la `Cookie`que contenga el `token`. Básicamente cuenta con cuatro métodos:
 
@@ -218,7 +228,9 @@ Esta clase se ha creado con el objetivo de extender la clase `CI_Controller`, pr
 
       * Descripción breve: Comprueba los datos del usuario, encapsulados en la cookie insertada como parámetro y devuelve 
         un valor en función de su existencia o veracidad.
+
       * Params: `$cookie` (`Cookie` contenedora de cadena de caracteres en formato `Jwt`).
+
       * Return: `$rol` ó -1 (El rol del usuario o un código de error).
 
       Este método permite comprobar los diferentes parámetros de la carga útil de la cadena de caracteres de `Jwt`. Para 
