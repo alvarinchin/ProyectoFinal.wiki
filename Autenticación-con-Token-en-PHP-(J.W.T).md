@@ -320,34 +320,43 @@ Esta clase se ha creado con el objetivo de extender la clase `CI_Controller`, pr
                
 		`$this->template->cargarVista ( $this->zona, $this->datos, $this->rol );}`
 	
-	4. **consultarPermisos**:
+   4. **consultarPermisosAdmin**:
 
       * Descripción breve: Comprueba el atributo `$granted`de la clase `jwtController` y otorga la posibilidad de realizar 
-      las acciones del controller en caso de comprobación positiva.
+      las acciones del controller en caso de comprobación positiva, con un rol de Administrador.
       
       * Return: `true` o redirige a `vista` de error.
 
-      * Código: 
+      Este método comprueba el atributo `$granted`y el `$rol` de la instancia de `JwtController`. Si el usuario posee 
+      permisos, es decir `$granted` es `true` y el rol es igual a 3, permitirá la ejecución. De ser un rol diferente (2 ó 
+      1), redirigirá al inicio de cada usuario y no permitirá acceder a la acción. En caso de que no se cumpla ningún 
+      requisito, significará que no se haya autenticado el usuario y redirigirá al "login".
 
-      `public function consultarPermisos (){
+      * Código:
 
-		if ($this->granted){
+       `public function consultarPermisosAdmin (){
+		
+		if ($this->granted && $this->rol==3){
 
 			return true;
 
 		}
 
-		else if (!$this->granted && $this->rol==1){			`
+		else if ($this->granted && ($this->rol==1 || $this->rol==2)){
 
-			$zona = 'enlace/welcome';
+			$zona = 'errors/errorPermiso';
 
-			$this->template->cargarVista ($zona);
+			$datos['mensaje'] = 'Permisos incorrectos. Redirigiendo';
+
+			$datos['destino'] = 'Inicio';
+
+			$this->template->cargarVista ($zona, $datos, $this->rol);
 
 		}
 
 		else {
 
-			$datos ['mensaje'] = 'Login y contraseña necesarios. Redirigiendo';
+			$datos ['mensaje'] = 'Necesario usuario y contraseña. Redirigiendo';
 
 			$datos ['destino'] = 'Pantalla de Login';
 
@@ -356,4 +365,92 @@ Esta clase se ha creado con el objetivo de extender la clase `CI_Controller`, pr
 			$this->template->cargarVista ($zona, $datos);
 
 		}}`
+
+   5. **consultarPermisosJuez**:
+
+      * Descripción breve: Comprueba el atributo `$granted`de la clase `jwtController` y otorga la posibilidad de realizar 
+      las acciones del controller en caso de comprobación positiva, con un rol de Juez.
+
+      * See: **consultarPermisosAdmin**.
+     
+      * Return: `true` o redirige a `vista` de error.
+
+      * Código: 
+
+     ` public function consultarPermisosJuez (){`
+		
+		`if ($this->granted && $this->rol==2){`
+
+			`return true;`
+
+		`}`
+
+		`else if ($this->granted && ($this->rol==1 || $this->rol==3)){`
+
+			`$zona = 'errors/errorPermiso';`
+
+			`$datos['mensaje'] = 'Permisos incorrectos. Redirigiendo';`
+
+			`$datos['destino'] = 'Inicio';`
+
+			`$this->template->cargarVista ($zona, $datos, $this->rol);`
+
+		`}`
+
+		`else {`
+
+			`$datos ['mensaje'] = 'Login y Contraseña necesarios. Redirigiendo';`
+
+			`$datos ['destino'] = '';`
+
+			`$zona = 'errors/errorLogin';`
+
+			`$this->template->cargarVista ($zona, $datos);`
+
+		`}}`
+
+5. **consultarPermisosListar**:
+
+      * Descripción breve: Comprueba el atributo `$granted`de la clase `jwtController` y otorga la posibilidad de realizar 
+      la acción del controller correspondiente a listar en caso de comprobación positiva, con un rol de Juez o 
+      Administrador.
+
+      * See: **consultarPermisosAdmin**.
+     
+      * Return: `true` o redirige a `vista` de error.
+
+      * Código: 
+
+      `public function consultarListar (){`
+		
+		`if ($this->granted && ($this->rol==2 || $this->rol==3)){`
+
+			`return true;`
+
+		`}		`
+
+		`else if ($this->rol ==1 ){`
+
+			`$zona = 'errors/errorPermiso';`
+
+			`$datos['mensaje'] = 'Permisos insuficientes. Redirigiendo';`
+
+			`$datos['destino'] = 'Inicio';`
+
+			`$this->template->cargarVista ($zona, $datos, $this->rol);`
+
+		`}`
+
+		`else {`
+
+			`$datos ['mensaje'] = 'Login y Contraseña necesarios. Redirigiendo';`
+
+			`$datos ['destino'] = '';`
+
+			`$zona = 'errors/errorLogin';`
+
+			`$this->template->cargarVista ($zona, $datos);`
+
+		`}}`
+     
 ***
