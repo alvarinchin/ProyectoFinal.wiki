@@ -409,7 +409,7 @@ Esta clase se ha creado con el objetivo de extender la clase `CI_Controller`, pr
 
 		`}}`
 
-5. **consultarPermisosListar**:
+5. **consultarListar**:
 
       * Descripción breve: Comprueba el atributo `$granted`de la clase `jwtController` y otorga la posibilidad de realizar 
       la acción del controller correspondiente a listar en caso de comprobación positiva, con un rol de Juez o 
