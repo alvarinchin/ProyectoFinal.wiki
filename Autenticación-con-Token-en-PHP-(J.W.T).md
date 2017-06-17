@@ -337,6 +337,14 @@ Esta clase se ha creado con el objetivo de extender la clase `CI_Controller`, pr
 
 		}
 
+		else if (!$this->granted && $this->rol==1){			`
+
+			$zona = 'enlace/welcome';
+
+			$this->template->cargarVista ($zona);
+
+		}
+
 		else {
 
 			$datos ['mensaje'] = 'Login y contraseña necesarios. Redirigiendo';
@@ -347,6 +355,5 @@ Esta clase se ha creado con el objetivo de extender la clase `CI_Controller`, pr
 
 			$this->template->cargarVista ($zona, $datos);
 
-		}}`   
-
+		}}`
 ***
