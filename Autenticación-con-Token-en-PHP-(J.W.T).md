@@ -4,7 +4,7 @@
 
 ***
 
-La autenticación por `token`, es una forma de "securizar" una aplicación manteniéndola en todo momento sin información de estado (o "stateless"): Dicho "token" será almacenado en el lado del cliente, evitando el mantenimiento de datos sensibles en el servidor.
+La autenticación por `token`, es una forma de "securizar" una aplicación manteniéndola en todo momento sin información de estado (o "stateless"): Dicho `token` será almacenado en el lado del cliente, evitando el mantenimiento de datos sensibles en el servidor.
 
 Las siglas se traducirían como "Json Web Token", y hacen referencia a la utilización de dichos objetos `Json` para almacenar toda la información necesaria dentro de un contenedor para poder realizar la comprobación de los mismos, siempre en el lado cliente.
 
@@ -51,26 +51,26 @@ Por todo ello, el aspecto visual de un `token`, estando cada parte de las anteri
 
 `eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE0OTc1NDE0NDMsImRhdGEiOnsibG9naW4iOiJwZXBlIiwicGFzc3dvcmQiOiJwZXBlIiwicm9sIjoiMiJ9fQ.AKcpMSYMhAtg7pvCO70DBt5lxAfUYZ-eCjQl5iy71Ug`
 
-El almacenamiento del token, como se ha dicho ya, se realizará a nivel local, para mantener la navegación sin estado, de tal manera que toda la información que se necesite viaje insertada en el almacenamiento elegido. Existen tres formas diferenciadas de almacenarlo:
+El almacenamiento del `token`, como se ha dicho ya, se realizará a nivel cliente, para mantener la navegación sin estado, de tal manera que toda la información que se necesite viaje insertada en el almacenamiento elegido. Existen tres formas diferenciadas de almacenarlo:
 
-* Almacenamiento Web HTML 5 (HTML 5 Web Storage): Ambos métodos de almacenamiento incluídos en esta categoría, son susceptibles a ataques de [Cross-Side Scripting](https://es.wikipedia.org/wiki/Cross-site_scripting) (XSS), pues cualquier código `Javascript` ejecutándose tendrá acceso al almacenamiento local. Aunque esta vulnerabilidad se ha ido corrigiendo mediante la utilización de `CDNs`o gestores de dependencias, no deja de ser una posible fuente problemática. En caso de utilizar esta vía, se recomienda enviar el token por protocolo `HTTPS`en lugar de `HTTP`. 
+* `Almacenamiento Web HTML 5` (`HTML 5 Web Storage`): Ambos métodos de almacenamiento incluidos en esta categoría, son susceptibles a ataques de [Cross-Side Scripting](https://es.wikipedia.org/wiki/Cross-site_scripting) (XSS), pues cualquier código `Javascript` ejecutándose tendrá acceso al almacenamiento local. Aunque esta vulnerabilidad se ha ido corrigiendo mediante la utilización de `CDNs`o gestores de dependencias, no deja de ser una posible fuente problemática. En caso de utilizar esta vía, se recomienda enviar el `token` por protocolo `HTTPS`en lugar de `HTTP`. 
 
-   1. _Almacenamiento por sesión_ (sessionstorage): Utiliza el almacenamiento en sesiones de usuario, de manera que, 
+   1. _Almacenamiento por `sesión`_ (`sessionstorage`): Utiliza el almacenamiento en sesiones de usuario, de manera que, 
    cuando se cierra el navegador, se eliminan los datos que se requieren.
 
-   2. _Almacenamiento local_ (localstorage): Utiliza el almacenamiento Web HTML 5 para almacenar el token. Permite una 
-   mayor capacidad de almacenamiento y el acceso por dominio y protocolo.
+   2. _Almacenamiento `local`_ (`localstorage`): Utiliza el `almacenamiento Web HTML 5` para almacenar el `token`. Permite 
+   una mayor capacidad de almacenamiento y el acceso por dominio y protocolo.
 
-* Almacenamiento en cliente: Utiliza las cookies para encapsular la información del token y el propio JWT.
+* Almacenamiento en cliente: Utiliza las `Cookies` para encapsular la información del `token` y el propio `Jwt`.
 
-   3. _Almacenamiento por cookies._: En principio, elimina la vulnerabilidad anterior, gracias a que imposibilita el 
-   acceso `Javascript`mediante la utilización de la `flag` `HttpOnly`. A pesar de que tradicionalmente, las cookies han 
+   3. _Almacenamiento por `Cookies`._: En principio, elimina la vulnerabilidad anterior, gracias a que imposibilita el 
+   acceso `Javascript`mediante la utilización de la `flag` `HttpOnly`. A pesar de que tradicionalmente, las `Cookies` han 
    sido mecanismos de navegación con estado, en la actualidad esto no es necesario, gracias a `Json` y a `JWT`que 
    encapsula todo lo que el servidor necesita en el token, que, a su vez se guarda en la `Cookie`.
 
    A pesar de todo, este tipo de almacenamiento no está exento de peligro, ya que por sus características es vulnerable a 
    ataques de tipo [Cross-Side Request Forgery](https://es.wikipedia.org/wiki/Cross-site_request_forgery). Básicamente 
-   esto se produce al explotar "la confianza" del sevidor que examina la cookie, independientemente de su origen.
+   esto se produce al explotar "la confianza" del sevidor que examina la `Cookie`, independientemente de su origen.
 
    Teniendo en cuenta este hecho, la mayoría de frameworks actuales cuentan con implementaciones que permiten erradicar o 
    impedir este tipo de vulnerabilidades, por ello, resulta más recomendable este método que los anteriores.
@@ -81,22 +81,22 @@ El almacenamiento del token, como se ha dicho ya, se realizará a nivel local, p
 
 ***
 
-En el proyecto hemos implementado la seguridad por tokens, usando como base la librería de `Firebase\JWT` que contiene los métodos necesarios para codificar y decodificar el `token`, y basándonos en diferentes clases y sus métodos. Concretamente, serán utilizados, tanto en el login, como en cada uno de los `controllers` y métodos de los mismos, dentro de la aplicación. Concretamente, dichas clases son:
+En el proyecto hemos implementado la seguridad por `tokens`, usando como base la librería de `Firebase\JWT` que contiene los métodos necesarios para codificar y decodificar el `token`, y basándonos en diferentes clases y sus métodos creados por nosotros. Concretamente, serán utilizados, tanto en el `login`, como en cada uno de los `controllers` y métodos de los mismos, dentro de la aplicación. Concretamente, dichas clases son:
 
 `jwtAuth`:
 
-* _Descripción breve_: Es la clase principal utilizada para codificar o decodificar un token.
+* _Descripción breve_: Es la clase principal utilizada para codificar o decodificar un `token`.
 * _Autor_: José Manuel Samper.
 * _Version_: 1.0.
 * _Atributos_: `$key` (private)
 
-Esta clase se ha creado con el objetivo de que funcionase a modo de librería para poder ser accedida desde cualquier otra clase que requiriera la codificación o decodificación de datos en un `token` Jwt. La clase contará con un atributo privado (`$key`), que será la clave necesaria para decodificar el token, y que podremos cambiar desde aquí. Básicamente cuenta con tres métodos:
+Esta clase se ha creado con el objetivo de que funcionase a modo de librería para poder ser accedida desde cualquier otra clase que requiriera la codificación o decodificación de datos en un `token` Jwt. La clase contará con un atributo privado (`$key`), que será la clave necesaria para decodificar el `token`, y que podremos cambiar desde aquí. Básicamente cuenta con tres métodos:
 
    1. **Constructor**:
       * _Descripción breve_: Constructor para la clase `jwtAuth`.
 
-      El uso de este constructor es crear una instancia de la clase jwtAuth, y asignarle una clave, a través de su 
-      atributo privado `$key`. Dicha clave, por motivos de seguridad, será codificada en base64, pudiendo admitir otras 
+      El uso de este constructor es crear una instancia de la clase `jwtAuth`, y asignarle una clave, a través de su 
+      atributo privado `$key`. Dicha clave, por motivos de seguridad, será codificada en `base64`, pudiendo admitir otras 
       formas de `hash`. La clave será modificada a mano, según necesidad y dicha modificación afectará a la seguridad de 
       toda la aplicación, centralizando, por tanto, su modificación.
 
@@ -109,8 +109,9 @@ Esta clase se ha creado con el objetivo de que funcionase a modo de librería pa
       
    2. **CodificarToken**:
 
-      * Descripción breve: Permite codificar un token atendiendo a los parámetros del usuario introducido como parámetro.
-      * Params: `$usuario` (Bean Usuario).
+      * Descripción breve: Permite codificar un `token` atendiendo a los campos del usuario introducido como 
+      parámetro.
+      * Params: `$usuario` (`Bean` Usuario).
       * Return: `$jwt` (Datos de usuario encapsulados en `token` `Jwt`).
 
       Este método permite codificar los datos encapsulados en un objeto del `bean` Usuario, tras haber consultado los 
