@@ -4,4 +4,6 @@
 
 3. [Estructura general de la aplicación](https://github.com/alvarinchin/ProyectoFinal/wiki/Estructura-general-de-la-apliciaci%C3%B3n)
 
-4. [Autenticación con Token en PHP (JWT)](https://github.com/alvarinchin/ProyectoFinal/wiki/Autenticaci%C3%B3n-con-Token-en-PHP-(J.W.T))
+4. [Patrones de diseño](https://github.com/alvarinchin/ProyectoFinal/wiki/Patrones-de-dise%C3%B1o)
+
+5. [Autenticación con Token en PHP (JWT)](https://github.com/alvarinchin/ProyectoFinal/wiki/Autenticaci%C3%B3n-con-Token-en-PHP-(J.W.T))
