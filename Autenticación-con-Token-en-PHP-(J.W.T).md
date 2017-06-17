@@ -4,21 +4,21 @@
 
 ***
 
-La autenticación por Token, es una forma de "securizar" una aplicación manteniéndola en todo momento sin información de estado (o stateless): Dicho "token" será almacenado en el lado del cliente, no habrá tal información de estado.
+La autenticación por `token`, es una forma de "securizar" una aplicación manteniéndola en todo momento sin información de estado (o "stateless"): Dicho "token" será almacenado en el lado del cliente, evitando el mantenimiento de datos sensibles en el servidor.
 
-Las siglas se traducirían como "Json Web Token", y hacen referencia a la utilización de dichos objetos Json para almacenar toda la información necesaria dentro de un contenedor para poder realizar la comprobación de datos, siempre en el lado cliente.
+Las siglas se traducirían como "Json Web Token", y hacen referencia a la utilización de dichos objetos `Json` para almacenar toda la información necesaria dentro de un contenedor para poder realizar la comprobación de los mismos, siempre en el lado cliente.
 
 Su funcionamiento se basa principalmente en el siguiente esquema:
 
-   * El usuario se autentica en el Gestor de Competiciones con un par usuario/password.
+   * El usuario se autentica en el Gestor de Competiciones con un par usuario/"password".
 
-   * Una vez autenticado, cada petición que haga irá acompañado de un "token" recién generado en las cabeceras. Dicho 
-   token tendrá una composición determinada como se explicará más tarde. Este "token" no se almacenará en el lado 
-   servidor, si no en el lado cliente de tres maneras posibles: a través de almacenamiento con cookie; Almacenamiento con 
-   sesiones; O "localstorage". Para el proyecto hemos elegido el primero.
+   * Una vez autenticado, cada petición que haga irá acompañado de un `token` recién generado en las cabeceras (Éste 
+   tendrá una composición determinada como se explicará más tarde). No se almacenará en el lado 
+   servidor, si no en el lado cliente de tres maneras posibles: a través de almacenamiento con `Cookie`; Almacenamiento 
+   con `Sesión`; O `localstorage`. (Para el proyecto hemos elegido el primero)
 
-   * Una vez realizada la petición el "token" es descifrado y atendiendo a la veracidad o existencia de su composición, se 
-   redirigirá la aplicación hacia un determinado punto.
+   * Una vez realizada la petición, el `token` es descifrado y atendiendo a la veracidad o existencia de su composición, 
+   se redirigirá la aplicación hacia un determinado punto.
 
 ***
 
@@ -26,28 +26,28 @@ Su funcionamiento se basa principalmente en el siguiente esquema:
 
 ***
 
-El "token" será el encargado de transportar consigo la información relativa al usuario que permita su navegación por la aplicación o por determinados puntos de ella. Este "token" tendrá una estructura definida, marcada por la existencia de tres partes diferenciadas:
+El `token` será el encargado de transportar consigo la información relativa al usuario, que permita su navegación por la aplicación o por determinados puntos de ella. Este `token` tendrá una estructura definida, marcada por la existencia de tres partes diferenciadas:
 
-1. _Cabecera o Header_: La cabecera contendrá información sobre el algoritmo de codificación ("alg") del token y el tipo de token ("typ").
+1. _Cabecera o `Header`_: La cabecera contendrá información sobre el algoritmo de codificación (`alg`) del `token` y el tipo de `token` (`typ`).
 
-2. _Carga útil o Payload_: Llevará consigo toda la información relativa a la creación, contenido, etc. del "token". Se puede parametrizar a través de un gran número de parámetros predefinidos o no. Los más importantes para nosotros por ser los que hemos utilizado, son:
+2. _Carga útil o `Payload`_: Llevará consigo toda la información relativa a la creación, contenido, etc. del `token`. Se puede parametrizar a través de un gran número de atributos predefinidos o no (`claims`). Los más importantes para nosotros por ser los que hemos utilizado, son:
 
-   * _"iat"_: Indica la fecha de creación del "token".
+   * `iat`: Indica la fecha de creación del `token`.
 
-   * _"data"_: Con formato de objeto, añadimos diferentes parámetros identificadores del usuario como su nombre, password 
+   * `data`: Con formato de objeto, añadimos diferentes parámetros identificadores del usuario como su nombre, password 
    o rol, que lo compondrán.
 
    Existen otros también importantes pero que por mantener una estructura sencilla hemos desestimado, como son:
 
-   * _"iss"_ - Identifica al creador del JWT.
+   * `iss` - Identifica al creador del `Jwt`.
 
-   * _"sub"_ - Identifica la razón de creación del JWT.
+   * `sub` - Identifica la razón de creación del `Jwt`.
 
-   * _"aud"_ - Identifica quién va a recibir el JWT. Etc...
+   * `aud` - Identifica quién va a recibir el `Jwt`. Etc...
 
-3. _Firma o Signature_: Contendrá los dos otros campos anteriores codificados en base64, junto a una clave secreta que estableceremos.
+3. _Firma o `Signature`_: Contendrá los dos otros campos anteriores codificados en `base64`, junto a una clave secreta que estableceremos.
 
-Por tanto, el aspecto visual de un token, visto lo anterior sería el siguiente, estando cada parte de las anteriores separada de la siguiente por un punto:
+Por todo ello, el aspecto visual de un `token`, estando cada parte de las anteriores separada de la siguiente por un punto, sería:
 
 `eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE0OTc1NDE0NDMsImRhdGEiOnsibG9naW4iOiJwZXBlIiwicGFzc3dvcmQiOiJwZXBlIiwicm9sIjoiMiJ9fQ.AKcpMSYMhAtg7pvCO70DBt5lxAfUYZ-eCjQl5iy71Ug`
 
@@ -81,7 +81,7 @@ El almacenamiento del token, como se ha dicho ya, se realizará a nivel local, p
 
 ***
 
-En el proyecto hemos implementado la seguridad por tokens, usando como base la librería de `Firebase\JWT` que contiene los métodos necesarios para codificar y decodificar el `token`, y basándonos en diferentes clases y sus métodos:
+En el proyecto hemos implementado la seguridad por tokens, usando como base la librería de `Firebase\JWT` que contiene los métodos necesarios para codificar y decodificar el `token`, y basándonos en diferentes clases y sus métodos. Concretamente, serán utilizados, tanto en el login, como en cada uno de los `controllers` y métodos de los mismos, dentro de la aplicación. Concretamente, dichas clases son:
 
 `jwtAuth`:
 
@@ -165,17 +165,175 @@ Esta clase se ha creado con el objetivo de que funcionase a modo de librería pa
 		}
 	}      
 
+`jwtController`:
+
+* _Descripción breve_: Es la clase controller utilizada para realizar la redirección, en caso de existir el `token`.
+* _Autor_: José Manuel Samper.
+* _Version_: 1.0.
+* _Atributos_: `$cookie` (private); `$datos`(private), `$rol`(private), `$zona` (private), `$raiz` (private), `$granted` (private)
+
+Esta clase se ha creado con el objetivo de extender la clase `CI_Controller`, propia del "framework" `Code Igniter`, añadiéndole la funcionalidad de evaluar los datos y comprobar la existencia de la `Cookie`que contenga el `token`. Básicamente cuenta con cuatro métodos:
+
+   1. **Constructor**:
+      * _Descripción breve_: Constructor para la clase `jwtController`.
+
+      El uso de este constructor es crear una instancia de la clase jwtController, y preparar los diferentes parámetros 
+      relacionados con los datos del usuario o el otorgamiento de permisos al mismo. En el constructor, se examinará la 
+      existencia de la `Cookie` predefinida y en caso de existir, se otorgarán los permisos de base y se le atribuirá un 
+      rol, para realizar las acciones que estime necesarias o relanzarlo a la siguiente vista que estime.
+
+      * _Código_:
+
+     ` public function __construct(){`
+
+		`parent::__construct ();`
+
+		`$this->cookie = isset($_COOKIE['tkn'])?$_COOKIE['tkn']:null;`
+
+		$this->datos = '';
+
+		$this->ruta = '';
+
+	        $this->raiz = '';
+
+		$this->rol = $this->comprobarCookie($this->cookie);
+
+		if (isset($this->cookie)){
+
+			$this->granted = true;
+
+		}
+
+		else {
+
+			$this->granted = false;
+
+		}
+
+	}
+
+      
+   2. **comprobarCookie**:
+
+      * Descripción breve: Comprueba los datos del usuario, encapsulados en la cookie insertada como parámetro y devuelve 
+        un valor en función de su existencia o veracidad.
+      * Params: `$cookie` (`Cookie` contenedora de cadena de caracteres en formato `Jwt`).
+      * Return: `$rol` ó -1 (El rol del usuario o un código de error).
+
+      Este método permite comprobar los diferentes parámetros de la carga útil de la cadena de caracteres de `Jwt`. Para 
+      ello extrae el login y lanza, a través del `model`correspondiente una petición a la base de datos para recuperar un 
+      usuario único con tal login. En caso afirmativo, comprobará que coincida a su vez el "password", y en tal caso 
+      devolverá el rol del mismo para relanzar a la siguiente vista. En caso negativo, devolverá un código de error, que 
+      redirigirá a una vista de error también.
+
+      * Código: 
+
+      `public function comprobarCookie($cookie){`
+		
+		`if (isset($cookie)){`
+			
+			$obj = $this->jwtauth->decodificarToken ( $cookie );
+
+			$login = $obj->data->login;
+
+			$password = password_hash ( $obj->data->password, PASSWORD_BCRYPT );
+
+			$rol = $obj->data->rol;
+			
+			$this->load->model ( 'login_model' );
+
+			$usuario = $this->login_model->getUsuarioPorLogin ( $login );
+
+		}
+		
+		`if (! empty ( $usuario ) && password_verify ( $usuario->password, $password )) {`
+			
+			return $rol;
+			
+		} else {
+			
+			return -1;
+		`}}`
+
+   3. **redirigeTrasCheck**:
+
+      * Descripción breve: Evalúa el atributo `$rol` de la clase y efectúa la redirección a dónde corresponda.
+
+      * Params: `$datos` (Conjunto de datos a trasladar a la vista a la que se dirige); $rutaJuez (Vista a cargar en caso 
+      de rol 2); $rutaAdmin (Vista a cargar en caso de rol 3); $rutaAdmin (Vista a cargar en caso de rol 1).     
+
+      Permite, en función del atributo `$rol`, previamente checkeado y relleno con otros métodos de la clase, realizar una 
+      redirección a la vista que corresponda, según este parámetro. En caso de comprobar el atributo y arrojar un valor 
+      entre 1-3, redirigirá a la página correspondiente, cargando el `template`adecuado al rol del usuario. Un código de
+      de error -1, devolverá a una vista de error.
+
+      * Código: 
+      
+      `public function redirigeTrasCheck($datos = '', $rutaJuez, $rutaAdmin, $rutaEnlace){`
+		
+		`$this->zona= '';`
+
+		`if ($this->rol==-1){`
+
+			$this->datos = [];
+
+			$this->datos ['mensaje'] = 'Login y contraseña necesarios. Redirigiendo';
+
+			$this->datos ['destino'] = 'Pantalla de Login';
+
+			$this->zona = 'errors/errorLogin';
+
+			$this->rol='';
+
+		`}`
+
+		`else if ($this->rol ==1){`
+
+			$this->zona = "enlace/".$rutaEnlace;
+
+		`}`
+
+		`else if ($this->rol == 2) {`
+
+			$this->zona = "juez/".$rutaJuez;
+
+		`}`
+
+		`else if ($this->rol == 3) {`
+
+			$this->zona = "administracion/".$rutaAdmin;
+
+		`}`
+               
+		`$this->template->cargarVista ( $this->zona, $this->datos, $this->rol );}`
+	
+	4. **consultarPermisos**:
+
+      * Descripción breve: Comprueba el atributo `$granted`de la clase `jwtController` y otorga la posibilidad de realizar 
+      las acciones del controller en caso de comprobación positiva.
+      
+      * Return: `true` o redirige a `vista` de error.
+
+      * Código: 
+
+      `public function consultarPermisos (){`
+
+		`if ($this->granted){`
+
+			return true;
+
+		`}`
+
+		`else {`
+
+			$datos ['mensaje'] = 'Login y contraseña necesarios. Redirigiendo';
+
+			$datos ['destino'] = 'Pantalla de Login';
+
+			$zona = 'errors/errorLogin';
+
+			$this->template->cargarVista ($zona, $datos);
+
+		}}`   
+
 ***
-
-Keep it secret. Keep it safe. The signing key should be treated like any other credentials and revealed only to services that absolutely need it.
-
-Do not add sensitive data to the payload. Tokens are signed to protect against manipulation and are easily decoded. Add the bare minimum number of claims to the payload for best performance and security.
-
-Give tokens an expiration. Technically, once a token is signed – it is valid forever – unless the signing key is changed or expiration explicitly set. This could pose potential issues so have a strategy for expiring and/or revoking tokens.
-
-Embrace HTTPS. Do not send tokens over non-HTTPS connections as those requests can be intercepted and tokens compromised.
-
-Consider all of your authorization use cases. Adding a secondary token verification system that ensure tokens were generated from your server, for example, may not be common practice, but may be necessary to meet your requirements.
-
-
-
