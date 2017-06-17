@@ -195,11 +195,11 @@ Esta clase se ha creado con el objetivo de extender la clase `CI_Controller`, pr
 
       * _Código_:
 
-     ` public function __construct(){`
+     ` public function __construct(){
 
-		`parent::__construct ();`
+		parent::__construct ();
 
-		`$this->cookie = isset($_COOKIE['tkn'])?$_COOKIE['tkn']:null;`
+		$this->cookie = isset($_COOKIE['tkn'])?$_COOKIE['tkn']:null;
 
 		$this->datos = '';
 
@@ -329,15 +329,15 @@ Esta clase se ha creado con el objetivo de extender la clase `CI_Controller`, pr
 
       * Código: 
 
-      `public function consultarPermisos (){`
+      `public function consultarPermisos (){
 
-		`if ($this->granted){`
+		if ($this->granted){
 
 			return true;
 
-		`}`
+		}
 
-		`else {`
+		else {
 
 			$datos ['mensaje'] = 'Login y contraseña necesarios. Redirigiendo';
 
